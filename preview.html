@@ -1,621 +1,469 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afro-Kimono — Handcrafted African Wear Rooted in Heritage and Color</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Afro-Kimono Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
         :root {
-            --primary-gold: #D4AF37;
-            --primary-maroon: #800000;
-            --primary-green: #2D5016;
-            --accent-cream: #F5F1E8;
-            --text-dark: #1a1a1a;
-            --text-light: #666666;
-            --border-color: #E5D4C1;
+            color-scheme: light;
+            --bg: #f8f2e8;
+            --surface: #ffffff;
+            --surface-soft: #f2e8dc;
+            --primary: #24305e;
+            --accent: #c49b4e;
+            --text: #231f3f;
+            --muted: #5e5875;
+            --border: #d8c6ac;
+            --shadow: 0 20px 50px rgba(36, 48, 94, 0.12);
         }
 
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background-color: #ffffff;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, rgba(196,155,78,0.16), transparent 30%),
+                        radial-gradient(circle at bottom right, rgba(36,48,94,0.12), transparent 25%),
+                        var(--bg);
+            color: var(--text);
+            line-height: 1.7;
         }
 
-        a {
-            color: var(--primary-maroon);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        a:hover {
-            color: var(--primary-gold);
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Playfair Display', serif;
-            color: var(--primary-maroon);
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-
-        h1 { font-size: 3rem; line-height: 1.2; }
-        h2 { font-size: 2.2rem; }
-        h3 { font-size: 1.8rem; }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        .btn {
-            background-color: var(--primary-maroon);
-            color: white;
-            padding: 0.8rem 2rem;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: inline-block;
-            margin: 0.5rem;
-        }
-
-        .btn:hover {
-            background-color: var(--primary-green);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        /* Header */
-        header {
-            background-color: var(--accent-cream);
-            border-bottom: 3px solid var(--primary-gold);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .site-branding {
-            font-size: 1.8rem;
-            color: var(--primary-maroon);
-            font-weight: 700;
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* Hero */
-        .hero-banner {
-            background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(216,175,55,0.3)),
-                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="dots" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="3" fill="%23D4AF37" opacity="0.3"/></pattern></defs><rect width="1200" height="600" fill="%23800000"/><rect width="1200" height="600" fill="url(%23dots)"/></svg>') center/cover;
-            color: white;
-            text-align: center;
-            padding: 150px 2rem;
-            min-height: 600px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero-banner h1 {
-            color: white;
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        .tagline {
-            font-size: 1.3rem;
-            color: var(--primary-gold);
-            margin-bottom: 2rem;
-        }
-
-        /* Section */
-        .section {
-            padding: 4rem 2rem;
-        }
-
-        .about-section {
-            background-color: var(--accent-cream);
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-content img {
+        img {
             max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            background: linear-gradient(45deg, var(--primary-gold), var(--primary-maroon));
-            height: 400px;
+            display: block;
+        }
+
+        .page {
+            width: min(1180px, calc(100% - 2rem));
+            margin: 0 auto;
+            padding: 0 0 4rem;
+        }
+
+        .nav {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            font-size: 3rem;
+            gap: 1rem;
+            padding: 2rem 0 1rem;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.85rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 2.2vw, 2rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .brand img {
+            height: 2.5rem;
+            width: auto;
+            border-radius: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2.5rem;
+            align-items: center;
+            padding-bottom: 3rem;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 5vw, 4.2rem);
+            line-height: 0.95;
+            margin: 0 0 1.4rem;
+            color: var(--primary);
+        }
+
+        .hero-text {
+            max-width: 36rem;
+            margin-bottom: 2rem;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .button {
+            border: none;
+            border-radius: 999px;
+            padding: 1rem 1.9rem;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .button-primary {
+            background: linear-gradient(135deg, #24305e, #3f4f91);
             color: white;
         }
 
-        /* Testimonials */
-        .testimonials-section {
-            padding: 4rem 2rem;
-            background-color: #ffffff;
+        .button-secondary {
+            background: rgba(255,255,255,0.95);
+            color: var(--primary);
+            border: 1px solid rgba(36,48,94,0.12);
         }
 
-        .testimonials-carousel {
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            position: relative;
+            background: linear-gradient(180deg, rgba(36,48,94,0.95), rgba(196,155,78,0.12));
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            min-height: 520px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            align-items: end;
+            padding: 2rem;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.18), transparent 25%),
+                        radial-gradient(circle at bottom right, rgba(255,255,255,0.1), transparent 22%);
+            pointer-events: none;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: auto;
+            border-radius: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255,255,255,0.94);
+            border: 1px solid rgba(36,48,94,0.12);
+            border-radius: 28px;
+            padding: 2rem;
+            max-width: 420px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(36,48,94,0.1);
+            margin-top: -5rem;
+        }
+
+        .hero-card small {
+            letter-spacing: 0.14em;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-card h3 {
+            margin: 0 0 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--primary);
+        }
+
+        .hero-card p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 3vw, 2.7rem);
+            margin-bottom: 0.85rem;
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            max-width: 760px;
+            color: var(--muted);
+            line-height: 1.8;
             margin-bottom: 2rem;
         }
 
+        .grid {
+            display: grid;
+            gap: 1.8rem;
+        }
+
+        .feature-grid {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .feature-card,
+        .product-card,
         .testimonial-card {
-            background-color: var(--accent-cream);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
             padding: 2rem;
-            border-radius: 8px;
-            border-left: 4px solid var(--primary-gold);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 20px 55px rgba(36,48,94,0.06);
         }
 
+        .feature-card h4,
+        .product-card h4,
+        .testimonial-card h4 {
+            margin-bottom: 0.9rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--primary);
+        }
+
+        .feature-card p,
+        .product-card p,
         .testimonial-card p {
-            font-style: italic;
+            color: var(--muted);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .feature-icon {
+            width: 3rem;
+            height: 3rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
             margin-bottom: 1rem;
-            color: var(--text-dark);
-        }
-
-        .testimonial-author {
-            font-weight: 600;
-            color: var(--primary-maroon);
-        }
-
-        /* Products */
-        .shop-section {
-            padding: 4rem 2rem;
-            background-color: #f9f9f9;
+            background: rgba(196,155,78,0.14);
+            color: var(--primary);
+            font-size: 1.3rem;
         }
 
         .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-
-        .product-card {
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
         }
 
         .product-image {
+            height: 240px;
+            object-fit: cover;
+            border-radius: 24px;
+            margin-bottom: 1.4rem;
             width: 100%;
-            height: 250px;
-            background: linear-gradient(45deg, var(--primary-green), var(--primary-maroon));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: white;
+            background: var(--surface-soft);
         }
 
-        .product-info {
-            padding: 1.5rem;
-        }
-
-        .product-title {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .product-price {
-            font-size: 1.3rem;
-            color: var(--primary-maroon);
+        .price {
+            color: var(--accent);
             font-weight: 700;
-            margin-bottom: 0.5rem;
+            margin-top: 1rem;
         }
 
-        /* Gallery */
-        .gallery-section {
-            padding: 4rem 2rem;
-            background-color: var(--accent-cream);
-        }
-
-        .gallery-grid {
+        .testimonial-card {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 1rem;
-            margin: 2rem 0;
         }
 
-        .gallery-item {
-            height: 250px;
-            background: linear-gradient(45deg, var(--primary-gold), var(--primary-maroon));
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 2rem;
-            cursor: pointer;
-            transition: transform 0.3s ease;
+        .testimonial-card span {
+            color: var(--muted);
+            font-size: 0.95rem;
         }
 
-        .gallery-item:hover {
-            transform: scale(1.05);
-        }
-
-        /* Blog */
-        .blog-section {
-            padding: 4rem 2rem;
-            background-color: white;
-        }
-
-        .blog-grid {
+        .footer {
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border);
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-
-        .blog-post-card {
-            background: var(--accent-cream);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .blog-post-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(45deg, var(--primary-green), var(--primary-gold));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 2rem;
-        }
-
-        .blog-post-content {
-            padding: 1.5rem;
-        }
-
-        .blog-post-meta {
-            font-size: 0.9rem;
-            color: var(--text-light);
-            margin-bottom: 0.5rem;
-        }
-
-        .blog-post-title {
-            font-size: 1.2rem;
-            margin-bottom: 0.8rem;
-        }
-
-        /* Newsletter */
-        .newsletter-section {
-            background: linear-gradient(135deg, var(--primary-maroon), var(--primary-green));
-            color: white;
-            padding: 3rem 2rem;
-            text-align: center;
-        }
-
-        .newsletter-section h2 {
-            color: white;
-            margin-bottom: 1rem;
-        }
-
-        .newsletter-section p {
-            color: rgba(255,255,255,0.9);
-            margin-bottom: 2rem;
-        }
-
-        .newsletter-form {
-            max-width: 500px;
-            margin: 0 auto;
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .newsletter-form input {
-            flex: 1;
-            min-width: 250px;
-            padding: 0.8rem;
-            border: none;
-            border-radius: 4px;
-        }
-
-        .newsletter-form button {
-            background-color: var(--primary-gold);
-            color: var(--primary-maroon);
-        }
-
-        /* Contact */
-        .contact-section {
-            padding: 4rem 2rem;
-            background-color: var(--accent-cream);
-        }
-
-        .social-links {
-            display: flex;
             gap: 1.5rem;
-            justify-content: center;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            display: flex;
             flex-wrap: wrap;
-            margin: 2rem 0;
+            gap: 1rem;
         }
 
-        .social-link {
-            display: inline-flex;
-            width: 50px;
-            height: 50px;
-            background-color: var(--primary-maroon);
-            color: white;
-            border-radius: 50%;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.3rem;
-            transition: all 0.3s ease;
-        }
-
-        .social-link:hover {
-            background-color: var(--primary-gold);
-            color: var(--primary-maroon);
-            transform: scale(1.1);
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--primary-maroon);
-            color: white;
-            padding: 2rem;
-            text-align: center;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            h1 { font-size: 2rem; }
-            h2 { font-size: 1.5rem; }
-            .about-content { grid-template-columns: 1fr; }
-            .hero-banner { padding: 100px 1rem; }
-            .product-grid, .gallery-grid, .blog-grid { 
+        @media (max-width: 980px) {
+            .hero {
                 grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                min-height: 420px;
             }
         }
 
-        .preview-badge {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: var(--primary-gold);
-            color: var(--primary-maroon);
-            padding: 10px 15px;
-            border-radius: 4px;
-            font-weight: 600;
-            z-index: 999;
+        @media (max-width: 720px) {
+            .nav {
+                flex-direction: column;
+                align-items: start;
+            }
+
+            .hero-card,
+            .feature-card,
+            .product-card,
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <div class="site-branding">
-                🌍 Afro‑Kimono
+    <div class="page">
+        <header class="nav">
+            <div class="brand">
+                <img src="preview-images/logo.png" alt="Afro-Kimono Logo" />
+                Afro‑Kimono
             </div>
-        </div>
-    </header>
+            <nav class="nav-links">
+                <a href="#details">Design</a>
+                <a href="#collections">Collections</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
 
-    <!-- Hero Banner -->
-    <section class="hero-banner">
-        <h1>Afro‑Kimono</h1>
-        <p class="tagline">Handcrafted African Wear Rooted in Heritage and Color</p>
-        <div>
-            <button class="btn">Shop Now</button>
-            <button class="btn" style="background: var(--primary-gold); color: var(--primary-maroon);">Learn More</button>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section about-section">
-        <div class="container">
-            <div class="about-content">
-                <div>
-                    <div style="background: linear-gradient(45deg, var(--primary-gold), var(--primary-maroon)); height: 300px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">📸</div>
-                </div>
-                <div>
-                    <h2>Our Story</h2>
-                    <p>At Afro‑Kimono, we celebrate Africa's vibrant culture through handcrafted kimono wear infused with authentic African colors, patterns, and heritage. Each piece is designed to honor tradition while embracing modern elegance — a statement of pride, artistry, and identity.</p>
-                    <p>Founded by Billy Kimono, our brand connects African craftsmanship with global fashion, bringing the richness of our heritage to the world.</p>
+        <section class="hero">
+            <div>
+                <div class="eyebrow">Afro-Kimono Studio</div>
+                <h1 class="hero-title">Where African textiles meet refined everyday luxury.</h1>
+                <p class="hero-text">A premium WordPress-ready style system built around bold colors, artisan patterns, and modern editorial structure. Use your own photos and logo to make it truly yours.</p>
+                <div class="hero-actions">
+                    <button class="button button-primary">View Collection</button>
+                    <button class="button button-secondary">Customize Theme</button>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="section testimonials-section">
-        <div class="container">
-            <h2 style="text-align: center;">What Our Customers Say</h2>
-            <div class="testimonials-carousel">
-                <div class="testimonial-card">
-                    <p>"Wearing Afro‑Kimono makes me feel powerful and connected to my roots."</p>
-                    <div class="testimonial-author">— Amina</div>
-                    <div style="font-size: 0.9rem; color: var(--text-light);">Nairobi</div>
-                </div>
-                <div class="testimonial-card">
-                    <p>"The colors and patterns tell our African story beautifully."</p>
-                    <div class="testimonial-author">— Thandi</div>
-                    <div style="font-size: 0.9rem; color: var(--text-light);">Johannesburg</div>
-                </div>
-                <div class="testimonial-card">
-                    <p>"It's more than fashion; it's heritage I can wear."</p>
-                    <div class="testimonial-author">— Mariam</div>
-                    <div style="font-size: 0.9rem; color: var(--text-light);">Lagos</div>
+            <div class="hero-visual">
+                <img src="preview-images/hero.webp" alt="Afro Kimono hero image" />
+                <div class="hero-card">
+                    <small>Featured Piece</small>
+                    <h3>Handcrafted kimono silhouettes with striking print composition.</h3>
+                    <p>Designed for expressive styling, comfort, and strong visual impact across product, lookbook, and landing pages.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Shop -->
-    <section class="section shop-section">
-        <div class="container">
-            <h2 style="text-align: center;">Featured Products</h2>
-            <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">Discover our latest handcrafted collections</p>
-            <div class="product-grid">
-                <div class="product-card">
-                    <div class="product-image">👗</div>
-                    <div class="product-info">
-                        <div class="product-title">Heritage Kimono</div>
-                        <div class="product-price">$120</div>
-                        <button class="btn" style="width: 100%; text-align: center;">Add to Cart</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">👗</div>
-                    <div class="product-info">
-                        <div class="product-title">Maroon Collection</div>
-                        <div class="product-price">$135</div>
-                        <button class="btn" style="width: 100%; text-align: center;">Add to Cart</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">👗</div>
-                    <div class="product-info">
-                        <div class="product-title">Gold Accent Wear</div>
-                        <div class="product-price">$150</div>
-                        <button class="btn" style="width: 100%; text-align: center;">Add to Cart</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">👗</div>
-                    <div class="product-info">
-                        <div class="product-title">Green Heritage</div>
-                        <div class="product-price">$128</div>
-                        <button class="btn" style="width: 100%; text-align: center;">Add to Cart</button>
-                    </div>
-                </div>
+        <section id="details" class="section">
+            <div class="section-title">Enhanced WordPress theme styling</div>
+            <p class="section-subtitle">This page is now static and WordPress-friendly. The design emphasizes elegant typography, rich color accents, and easy imagery so your brand photography stands front and center.</p>
+            <div class="grid feature-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">🌿</div>
+                    <h4>Bold heritage tones</h4>
+                    <p>Deep jewel tones, warm golds, and modern neutrals create a high-end palette for fashion and lifestyle storytelling.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">🪡</div>
+                    <h4>Strong editorial layout</h4>
+                    <p>Clear typography and graceful spacing make product details, brand messaging, and photography feel premium and readable.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">🖼️</div>
+                    <h4>Upload-ready imagery</h4>
+                    <p>Replace the local preview images with your own photos and logos inside the preview-images folder to show your real collection.</p>
+                </article>
             </div>
-            <div style="text-align: center; margin-top: 2rem;">
-                <button class="btn">View All Products</button>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Gallery -->
-    <section class="section gallery-section">
-        <div class="container">
-            <h2 style="text-align: center;">Gallery</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item">🖼️</div>
-                <div class="gallery-item">🖼️</div>
-                <div class="gallery-item">🖼️</div>
-                <div class="gallery-item">🖼️</div>
-                <div class="gallery-item">🖼️</div>
-                <div class="gallery-item">🖼️</div>
+        <section id="collections" class="section" style="background: var(--surface-soft);">
+            <div class="section-title">Collections to showcase</div>
+            <p class="section-subtitle">Use these product cards as the basis for a polished shop or lookbook section on your WordPress homepage.</p>
+            <div class="grid product-grid">
+                <article class="product-card">
+                    <img class="product-image" src="preview-images/product1.webp" alt="Summer African print kimono" />
+                    <h4>Summer African Print Kimono</h4>
+                    <p>Bright, flowing fabric with a modern cut designed for vibrant summer styling.</p>
+                    <div class="price">$164</div>
+                </article>
+                <article class="product-card">
+                    <img class="product-image" src="preview-images/product2.webp" alt="Black and white tribal kimono" />
+                    <h4>Black & White Tribal Kimono</h4>
+                    <p>Classic monochrome texture paired with a sleek silhouette for a polished fashion statement.</p>
+                    <div class="price">$182</div>
+                </article>
+                <article class="product-card">
+                    <img class="product-image" src="preview-images/product3.webp" alt="African fabric shift dress" />
+                    <h4>African Fabric Shift Dress</h4>
+                    <p>Soft tailored lines with energetic pattern work—perfect for day-to-evening transitions.</p>
+                    <div class="price">$148</div>
+                </article>
             </div>
-            <div style="text-align: center; margin-top: 2rem;">
-                <button class="btn">View Full Gallery</button>
+        </section>
+
+        <section id="reviews" class="section">
+            <div class="section-title">What the brand feels like</div>
+            <p class="section-subtitle">This aesthetic supports confident product storytelling and strong visual merchandising for WordPress pages.</p>
+            <div class="grid product-grid">
+                <article class="testimonial-card">
+                    <h4>Authentic craftsmanship</h4>
+                    <p>“The color palette and layout feel premium. It’s perfect for the kind of fashion brand that values craft and cultural expression.”</p>
+                    <span>Amara, Nairobi</span>
+                </article>
+                <article class="testimonial-card">
+                    <h4>Luxury presentation</h4>
+                    <p>“The balance of bold accents and calm white space makes product photos shine without losing the brand story.”</p>
+                    <span>Nzuri, Accra</span>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Blog -->
-    <section class="section blog-section">
-        <div class="container">
-            <h2 style="text-align: center;">Latest Articles</h2>
-            <div class="blog-grid">
-                <div class="blog-post-card">
-                    <div class="blog-post-image">📰</div>
-                    <div class="blog-post-content">
-                        <div class="blog-post-meta">Posted on May 6, 2026</div>
-                        <h3 class="blog-post-title">Welcome to Afro-Kimono</h3>
-                        <p>Discover our new collection celebrating African heritage through handcrafted kimono wear...</p>
-                        <a href="#" style="font-weight: 600;">Read More →</a>
-                    </div>
-                </div>
-                <div class="blog-post-card">
-                    <div class="blog-post-image">📰</div>
-                    <div class="blog-post-content">
-                        <div class="blog-post-meta">Posted on May 5, 2026</div>
-                        <h3 class="blog-post-title">The Story Behind Our Heritage Collection</h3>
-                        <p>Learn how our founder Billy Kimono crafts each piece with cultural significance...</p>
-                        <a href="#" style="font-weight: 600;">Read More →</a>
-                    </div>
-                </div>
-                <div class="blog-post-card">
-                    <div class="blog-post-image">📰</div>
-                    <div class="blog-post-content">
-                        <div class="blog-post-meta">Posted on May 4, 2026</div>
-                        <h3 class="blog-post-title">How to Style Your Afro-Kimono</h3>
-                        <p>Styling tips and tricks to wear your Afro-Kimono for any occasion...</p>
-                        <a href="#" style="font-weight: 600;">Read More →</a>
-                    </div>
-                </div>
+        <footer id="contact" class="footer">
+            <div class="section-title">Ready to make this your WordPress theme?</div>
+            <div class="section-subtitle">Replace the images in preview-images/ with your own uploads and use this static design as the homepage preview for the theme.</div>
+            <div class="footer-links">
+                <a href="#details">Design</a>
+                <a href="#collections">Collections</a>
+                <a href="#reviews">Reviews</a>
             </div>
-        </div>
-    </section>
-
-    <!-- Newsletter -->
-    <section class="section newsletter-section">
-        <div class="container">
-            <h2>Subscribe to Our Newsletter</h2>
-            <p>Get exclusive updates, new collections, and heritage stories delivered to your inbox.</p>
-            <div class="newsletter-form">
-                <input type="email" placeholder="Enter your email" required>
-                <button style="cursor: pointer;">Subscribe</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section contact-section">
-        <div class="container">
-            <h2 style="text-align: center;">Get In Touch</h2>
-            <div style="text-align: center; margin-top: 2rem;">
-                <h3>📞 WhatsApp/Call</h3>
-                <p><a href="https://wa.me/254758415360">+254 758 415 360</a></p>
-                
-                <h3 style="margin-top: 2rem;">Follow Us</h3>
-                <div class="social-links">
-                    <a href="https://wa.me/254758415360" class="social-link" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://instagram.com/afrokimono" class="social-link" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://facebook.com/afrokimono" class="social-link" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
-                    <a href="https://tiktok.com/@afrokimono" class="social-link" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Afro‑Kimono. All rights reserved.</p>
-            <p style="margin-top: 1rem; font-size: 0.9rem;">Celebrating Africa's vibrant culture through handcrafted fashion</p>
-        </div>
-    </footer>
-
-    <div class="preview-badge">
-        ✓ Preview Only<br><small>WordPress theme ready to install</small>
+            <div>Use the `preview-images` folder to swap in your own photos and logo quickly.</div>
+        </footer>
     </div>
 </body>
 </html>
